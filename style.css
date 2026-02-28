@@ -1,0 +1,469 @@
+/* ============================================
+   Culto de Jovens - Rede Adorart
+   Inspirado no The Events Lounge
+   ============================================ */
+
+:root {
+    --color-bg: #0f0f14;
+    --color-bg-alt: #16161d;
+    --color-bg-card: #1c1c26;
+    --color-accent: #c9a227;
+    --color-accent-hover: #e0b830;
+    --color-text: #f0f0f5;
+    --color-text-muted: #a0a0b0;
+    --color-border: rgba(201, 162, 39, 0.2);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Source Sans 3', -apple-system, sans-serif;
+    --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+/* Header */
+header {
+    background: var(--color-bg-alt);
+    color: white;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--color-border);
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1.5rem;
+}
+
+.logo h1 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--color-accent);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-menu a:hover {
+    color: var(--color-accent);
+}
+
+/* Menu toggle mobile */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: var(--color-accent);
+    border-radius: 2px;
+    transition: all 0.3s;
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-bg-alt) 0%, #1a1a24 50%, var(--color-bg) 100%);
+    background-image: 
+        linear-gradient(135deg, rgba(15, 15, 20, 0.95) 0%, rgba(22, 22, 29, 0.9) 100%),
+        url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(15, 15, 20, 0.6) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+    max-width: 900px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background: var(--color-accent);
+    color: var(--color-bg);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin-bottom: 0.5rem;
+    color: var(--color-text);
+}
+
+.hero-tagline {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.hero-date {
+    font-size: 1.1rem;
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-bottom: 2.5rem;
+}
+
+/* Countdown */
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.countdown-item {
+    background: rgba(201, 162, 39, 0.15);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    min-width: 90px;
+}
+
+.countdown-value {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    line-height: 1.2;
+}
+
+.countdown-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+}
+
+/* Sections */
+.section-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+}
+
+section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    text-align: center;
+    margin-bottom: 0.5rem;
+    color: var(--color-text);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--color-text-muted);
+    margin-bottom: 2.5rem;
+}
+
+/* About */
+.about-section {
+    background: var(--color-bg-alt);
+}
+
+.about-section p {
+    max-width: 700px;
+    margin: 0 auto 1rem;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+.about-intro {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--color-text) !important;
+}
+
+/* Program */
+.program-section {
+    background: var(--color-bg);
+}
+
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.program-card {
+    background: var(--color-bg-card);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.program-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.program-card.featured {
+    border-color: var(--color-accent);
+    background: linear-gradient(135deg, rgba(201, 162, 39, 0.08) 0%, var(--color-bg-card) 100%);
+}
+
+.program-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.program-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+}
+
+.program-card p {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+}
+
+.minister-name {
+    color: var(--color-accent) !important;
+    font-weight: 500;
+    margin-bottom: 0.5rem !important;
+}
+
+/* Playlist */
+.playlist-section {
+    background: var(--color-bg-alt);
+}
+
+.playlist-wrapper {
+    max-width: 600px;
+    margin: 0 auto 1rem;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.playlist-note {
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+/* Location */
+.location-section {
+    background: var(--color-bg);
+}
+
+.location-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.location-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.location-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.location-icon {
+    font-size: 1.5rem;
+}
+
+.location-item strong {
+    display: block;
+    color: var(--color-accent);
+    margin-bottom: 0.25rem;
+}
+
+.location-item p {
+    color: var(--color-text-muted);
+}
+
+.btn-map {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: var(--color-accent);
+    color: var(--color-bg) !important;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+}
+
+.btn-map:hover {
+    background: var(--color-accent-hover);
+}
+
+.map-embed {
+    min-height: 280px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.map-embed iframe {
+    min-height: 280px;
+}
+
+/* Footer */
+footer {
+    background: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    padding: 2rem;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.footer-content p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-copy {
+    margin-top: 1rem;
+    font-size: 0.85rem !important;
+    opacity: 0.7;
+}
+
+/* ========== Responsivo ========== */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: var(--color-bg-alt);
+        flex-direction: column;
+        padding: 5rem 2rem 2rem;
+        transition: right 0.3s ease;
+        border-left: 1px solid var(--color-border);
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    .hero {
+        min-height: 100svh;
+    }
+
+    .countdown {
+        gap: 1rem;
+    }
+
+    .countdown-item {
+        min-width: 70px;
+        padding: 0.75rem 1rem;
+    }
+
+    .countdown-value {
+        font-size: 1.8rem;
+    }
+
+    .section-container {
+        padding: 3rem 1.25rem;
+    }
+
+    .location-card {
+        grid-template-columns: 1fr;
+    }
+
+    .map-embed {
+        min-height: 250px;
+    }
+
+    .map-embed iframe {
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .countdown-item {
+        min-width: 65px;
+    }
+
+    .countdown-value {
+        font-size: 1.5rem;
+    }
+}
